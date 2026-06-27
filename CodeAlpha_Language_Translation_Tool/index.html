@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universal Language Translator</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome for functional action icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <h1><i class="fa-solid fa-language"></i> Language Translator</h1>
+        
+        <div class="translator-box">
+            <!-- Source Text Panel -->
+            <div class="panel">
+                <select id="source-lang">
+                    <option value="en">English</option>
+                    <option value="es">Spanish</option>
+                    <option value="fr">French</option>
+                    <option value="de">German</option>
+                    <option value="zh">Chinese</option>
+                </select>
+                <textarea id="source-text" placeholder="Type or paste your text here..."></textarea>
+                <div class="panel-actions">
+                    <button id="speak-source" title="Listen"><i class="fa-solid fa-volume-high"></i></button>
+                    <span class="char-count"><span id="count">0</span> / 5000</span>
+                </div>
+            </div>
+
+            <!-- Intermediary Control -->
+            <div class="control-panel">
+                <button id="swap-languages" title="Swap Languages">
+                    <i class="fa-solid fa-arrows-rotate"></i>
+                </button>
+            </div>
+
+            <!-- Target Text Panel -->
+            <div class="panel">
+                <select id="target-lang">
+                    <option value="es" selected>Spanish</option>
+                    <option value="en">English</option>
+                    <option value="fr">French</option>
+                    <option value="de">German</option>
+                    <option value="zh">Chinese</option>
+                </select>
+                <div class="output-container">
+                    <textarea id="target-text" placeholder="Translation will appear here..." readonly></textarea>
+                    <div id="loading-spinner" class="spinner hidden"></div>
+                </div>
+                <div class="panel-actions">
+                    <button id="speak-target" title="Listen"><i class="fa-solid fa-volume-high"></i></button>
+                    <button id="copy-text" title="Copy to Clipboard"><i class="fa-solid fa-copy"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <button id="translate-btn" class="main-btn">Translate Text</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
